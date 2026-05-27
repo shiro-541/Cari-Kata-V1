@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Quest: Word Odyssey</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-wrap">
+        
+        <div id="main-menu" class="screen active">
+            <div class="menu-content fade-in">
+                <div class="logo-animation">🧭</div>
+                <h1 class="game-title">TRIVIA QUEST</h1>
+                <div class="game-subtitle">WORD ODYSSEY</div>
+                <p class="game-description">Jelajahi Labirin Kata & Uji Cakrawala Pengetahuan Umummu!</p>
+                <div class="menu-buttons">
+                    <button class="btn btn-start pulse" onclick="showScreen('level-screen')">Mulai Petualangan</button>
+                    <button class="btn btn-info" onclick="openModal()">Cara Bermain</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="level-screen" class="screen">
+            <div class="header-bar">
+                <button class="btn-back" onclick="showScreen('main-menu')">◀ Menu Utama</button>
+                <h2>Pilih Destinasi Trivia</h2>
+            </div>
+            <div class="level-container slide-up" id="level-grid-selection">
+                </div>
+        </div>
+
+        <div id="game-screen" class="screen">
+            <div class="header-bar">
+                <button class="btn-back" onclick="exitToLevels()">◀ Pilihan Level</button>
+                <div class="level-badge">LEVEL <span id="current-level">1</span></div>
+            </div>
+
+            <div class="status-panel">
+                <div class="info-box">
+                    <span class="label">KATEGORI PENGETAHUAN</span>
+                    <span id="theme-name" class="value">-</span>
+                </div>
+                <div class="info-box">
+                    <span class="label">KATA DITEMUKAN</span>
+                    <span class="value"><span id="score">0</span> / <span id="total-words">0</span></span>
+                </div>
+            </div>
+
+            <div class="game-layout">
+                <div id="grid-container-box">
+                    <div id="word-grid" class="grid"></div>
+                </div>
+                
+                <div class="word-list-container">
+                    <h3>Daftar Kosakata Trivia:</h3>
+                    <ul id="word-list"></ul>
+                </div>
+            </div>
+
+            <div class="control-panel">
+                <button id="audio-toggle" class="btn-audio" onclick="toggleMute()">🔊 Musik: Sinematik</button>
+                <button class="btn-reset" onclick="initGame()">Acak Ulang Huruf</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="guide-modal" class="modal">
+        <div class="modal-content scale-up">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2>📖 Panduan Odyssey</h2>
+            <hr>
+            <ol>
+                <li>Pilih gerbang level yang terbuka pada peta destinasi.</li>
+                <li>Setiap level menyimpan **minimal 10 kata** bertema pengetahuan umum penting.</li>
+                <li>Tarik garis (drag) menggunakan mouse atau jarimu pada huruf di dalam grid.</li>
+                <li>Garis pencarian bisa ditarik secara **Mendatar (Horizontal)** maupun **Menurun (Vertikal)**, baik dari depan maupun terbalik dari belakang.</li>
+                <li>Temukan seluruh kata misteri untuk membuka kunci level berikutnya!</li>
+            </ol>
+            <button class="btn btn-start" onclick="closeModal()">Mulai Ekspedisi</button>
+        </div>
+    </div>
+<footer class="footer-creator">
+    <div class="footer-line"></div>
+    <p>Created by <strong>Shiro</strong> &copy; 2026  </p>
+</footer>
+    <script src="script.js"></script>
+</body>
+</html>
